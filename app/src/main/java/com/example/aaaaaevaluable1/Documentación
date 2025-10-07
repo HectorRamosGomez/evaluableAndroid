@@ -1,0 +1,8 @@
+En el primer paso del proyecto creamos la interfaz
+
+1. Cuadrado para el dado
+    1.1 Hacemos un image view
+        1.1.1 Creamos varios atributos: layout width/height, un id, y los atributos para alinearlo donde queramos
+
+    1.2 Hacemos el boton
+        1.2.1 Creamos varios atributos width/heigth con "wrap_Content" para que se adecue al tamaño del texto, id, texto, tamaña, atributos de alineación
