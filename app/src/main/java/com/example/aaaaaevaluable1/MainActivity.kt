@@ -1,10 +1,9 @@
 package com.example.aaaaaevaluable1
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.aaaaaevaluable1.databinding.ActivityMainBinding
+
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -14,32 +13,29 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.butterOne.setOnClickListener {
+        binding.boton.setOnClickListener {
             rollDice()
         }
-
     }
 
-    private fun rollDice(){
+    private fun rollDice() {
         val dice = Dice(6)
-        val sides = dice.diceRoll()
-        val dR = when(sides){
-            1-> R.drawable.perspective_dice_six_faces_one
-            2-> R.drawable.perspective_dice_six_faces_two
-            3-> R.drawable.perspective_dice_six_faces_three
-            4-> R.drawable.perspective_dice_six_faces_four
-            5-> R.drawable.perspective_dice_six_faces_five
-            1-> R.drawable.perspective_dice_six_faces_
-
+        val diceRoll = dice.diceRoll()
+        val dR = when(diceRoll) {
+            1 -> R.drawable.perspective_dice_six_faces_one
+            2 -> R.drawable.perspective_dice_six_faces_two
+            3 -> R.drawable.perspective_dice_six_faces_three
+            4 -> R.drawable.perspective_dice_six_faces_four
+            5 -> R.drawable.perspective_dice_six_faces_five
+            6 -> R.drawable.dice_six
+            else -> R.drawable.dice_six
         }
+        binding.imagen.setImageResource(dR)
     }
-
-
 }
 
-class Dice(private val numSides : Int) {
 
-
+class Dice(private val numSides: Int) {
     fun diceRoll(): Int {
         return (1..numSides).random()
     }
